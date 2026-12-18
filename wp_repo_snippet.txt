@@ -1,0 +1,32 @@
+== Installation ==
+
+1.  Upload the plugin files to the `/wp-content/plugins/siby-autoload-cleaner-analyser` directory, or install the plugin through the WordPress 'Add New' screen.
+2.  Activate the plugin through the 'Plugins' screen in WordPress.
+3.  Navigate to **Tools > Autoload Cleaner** to start analyzing your database.
+
+== Frequently Asked Questions ==
+
+= How do I use the Autoload Cleaner & Analyzer? =
+
+1.  **Analyze:** Go to the dashboard and click "Run Analysis" to see your database health.
+2.  **Clean:** Review the "Top Usage" and "Orphaned Options". Use "Transient Killer" for a safe, quick cleanup.
+3.  **Optimize:** Toggle "Autoload" off for large, rarely used options to save memory.
+
+= Is it safe to delete options? =
+
+Yes, especially "Orphaned" options. However, **always create a backup** using the plugin's "Backup & Restore" feature before making bulk changes.
+
+= Is it safe to delete "Unknown" options? =
+
+"Unknown" simply means our database doesn't recognize the prefix yet. Use the external search (magnifying glass) to inspect it. If it looks like an old plugin, it's likely safe. **Always backup first.**
+
+= Where can I find the full user guide? =
+
+For a complete walkthrough, advanced tutorials, and detailed troubleshooting, please visit our [Official Documentation](https://www.zetozone.com/autoload-cleaner-instructions).
+
+== Screenshots ==
+
+1. **Dashboard View** - The main interface showing health status, memory hogs, and the filterable options grid.
+2. **Developer Console** - The advanced panel for inspecting raw data, managing signatures, and restoring backups.
+3. **Advanced Filtering** - Powerful tools to filter by size, status, or autoload state.
+4. **External Search** - The built-in tool to identify unknown options.

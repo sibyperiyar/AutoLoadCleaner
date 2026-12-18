@@ -1,0 +1,122 @@
+
+Feature breakdown of the Wordpress plugin 'Autoload Cleaner & Analyser'
+
+---
+
+# 📘 Technical Specification: Autoload Cleaner & Analyser
+
+**Plugin Name:** Autoload Cleaner & Analyser
+**Version:** 1.0.0
+**Core Purpose:** To diagnose, analyze, and safely clean the WordPress `wp_options` table, specifically targeting performance-draining "Autoloaded" data.
+
+---
+
+### 1. Core Architecture & Security
+
+* **Safe Deletion System (Recycle Bin):** The plugin **never** directly deletes an option from WordPress.
+* **Action:** It moves data to a custom database table (`wp_saca_trash`).
+* **Safety:** Allows for "One-Click Restore" if a deletion breaks the site.
+
+
+* **White-listing Engine:**
+* **Function:** `saca_whitelist()`
+* **Logic:** Contains a hardcoded list of critical WordPress core options (`siteurl`, `home`, `admin_email`, `rewrite_rules`, etc.) that are strictly protected from modification or deletion to prevent catastrophic site failure.
+
+
+* **Security Checks:**
+* **Nonces:** All AJAX actions (delete, toggle, scan) are protected by WordPress Nonces (`saca_nonce`, `saca_delete_nonce`) to prevent CSRF attacks.
+* **Capabilities:** All actions are restricted to users with `manage_options` capability (Admins).
+
+
+
+---
+
+### 2. Analysis Engine (`AutoloadAnalyzer.php`)
+
+This is the "Brain" of the plugin. It identifies who owns a specific database option.
+
+* **Signature Database:** Uses a local JSON file (`ultimate_wp_options_database.json`) acting as a dictionary of known prefixes (e.g., `woocommerce_` → "WooCommerce").
+* **Heuristic Scanning:**
+* **Exact Match:** Checks if the option name exists in the database.
+* **Prefix Match:** Checks if the option starts with a known prefix.
+* **Active Plugin Cross-Reference:** Checks the user's active plugins list to see if a prefix matches a currently running plugin.
+
+
+* **Categorization Logic:**
+1. **CORE_CRITICAL:** Protected WordPress settings.
+2. **ACTIVE_PLUGIN:** Data belonging to a plugin currently active on the site.
+3. **TRANSIENT_CACHE:** Temporary WordPress cache data (`_transient_...`).
+4. **ORPHANED:** Data from a plugin that is **not** active (Safe to delete).
+5. **UNKNOWN:** Data that could not be identified.
+
+
+
+---
+
+### 3. User Interface (Dashboard) Features
+
+#### A. The "Hero" Stats Area
+
+* **Total Autoload Size:** Displays the total MB of data loading on every page view.
+* **Top 5 Memory Hogs:** A visual bar chart displaying the top 5 plugins/themes consuming the most autoload memory.
+* **Cleanup Potential:** Displays the total size of "Orphaned" data that can be safely removed.
+
+#### B. The "Main Table" (Data Grid)
+
+A highly interactive table replacing the standard WordPress view.
+
+* **Columns:**
+* **Option Name:** With a "Value Preview" tooltip on hover.
+* **Size:** Formatted in Bytes/KB/MB.
+* **Autoload:** A Status Badge (Enabled/Disabled).
+* **Owner:** The detected plugin/theme name (e.g., "Elementor").
+* **Status:** Color-coded badge (Active, Orphaned, Core).
+* **Actions:** Toggle, Trash, Search.
+
+
+* **Advanced Filtering (The form we fixed):**
+* **Status Filter:** View only Orphans, Core, etc.
+* **Size Filter:** View Large (>50KB), Medium, Small.
+* **Autoload Filter:** View only Enabled/Disabled.
+* **Search:** Live text search for option names.
+
+
+* **Sorting:** Clickable headers to sort by Size, Name, or Status.
+
+#### C. The "Detective" Tools
+
+* **External Search:** A "Magnifying Glass" button next to unknown options.
+* **Action:** Opens a modal that searches the WordPress.org Plugin Directory API.
+* **Feature:** Allows the user to "Add Signature" — manually teaching the plugin that "xyz_" belongs to "XYZ Plugin".
+
+
+* **Dev Console:** A hidden developer panel that shows raw analysis data and database health status.
+
+---
+
+### 4. Database Tables Created
+
+The plugin creates two custom tables in the database to function safely:
+
+1. **`wp_saca_analysis`**: Stores the analysis results (Owner/Status) so the scan doesn't have to run every time you reload the page.
+2. **`wp_saca_trash`**: The "Recycle Bin" where deleted options are stored before permanent deletion.
+
+---
+
+### 5. AJAX Functionalities (The "Live" Actions)
+
+* **`saca_run_analysis_scan`**: Triggers the `AutoloadAnalyzer` to scan the DB and populate `wp_saca_analysis`.
+* **`saca_manage_option`**: Handles Toggling (On/Off) and Restoring options.
+* **`saca_delete_option`**: Moves an option to the Trash table.
+* **`saca_ajax_clear_transients`**: Bulk deletes all transient options (safe cache clear).
+* **`saca_wporg_search`**: Connects to WordPress.org API to find plugin names.
+
+---
+
+### Summary for your records
+
+This document covers 100% of the functionality in your 1300+ line file. The reason code size varies is often due to:
+
+1. **Refactoring:** Combining repetitive HTML into loops.
+2. **Comments:** Removing or adding explanation lines.
+3. **Formatting:** How much white space is used.

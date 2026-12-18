@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoload Cleaner & Analyzer - User Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: #f8f9fa;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #d35400;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .answer {
+            display: block;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Autoload Cleaner & Analyzer - User Guide</h1>
+
+    <p><strong>Autoload Cleaner & Analyzer</strong> helps you optimize your WordPress database by identifying and
+        managing "autoloaded" options. Reducing the size of autoloaded data can significantly improve your site's speed
+        and time-to-first-byte (TTFB).</p>
+
+    <h2>Installation</h2>
+    <ol>
+        <li><strong>Upload:</strong> Upload the plugin files to the
+            <code>/wp-content/plugins/siby-autoload-cleaner-analyser</code> directory, or install directly via the
+            WordPress 'Add New' plugin screen.</li>
+        <li><strong>Activate:</strong> Activate the plugin through the 'Plugins' screen in WordPress.</li>
+        <li><strong>Start:</strong> Navigate to <strong>Tools > Autoload Cleaner</strong> to start analyzing your
+            database.</li>
+    </ol>
+
+    <h2>Dashboard Overview</h2>
+    <p>Upon opening the plugin, you are presented with a health snapshot of your database options.</p>
+    <ul>
+        <li><strong>Top 5 Memory Hogs:</strong> Instantly see which options are consuming the most memory on every page
+            load.</li>
+        <li><strong>Cleanup Potential:</strong> Displays the total size of "orphaned" options (data left behind by
+            deleted plugins/themes) that can likely be safely removed.</li>
+        <li><strong>System Health:</strong> Checks for critical requirements and the status of the signature file.</li>
+    </ul>
+
+    <h2>Key Features</h2>
+
+    <h3>1. Analysis & Cleaning</h3>
+    <ul>
+        <li><strong>Run Analysis:</strong> Scans your <code>wp_options</code> table using our <strong>Smart Analysis
+                Engine</strong> to categorize data.</li>
+        <li><strong>The "Transient Killer":</strong> Safely remove thousands of temporary cache files
+            (<code>_transient_</code>) that clutter your DB with one click.</li>
+        <li><strong>Top Suspects:</strong>
+            <ul>
+                <li><strong>Critical Only:</strong> Shows the most likely candidates for removal.</li>
+                <li><strong>Deep Clean Mode:</strong> A more aggressive scan for thorough optimization.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>2. Filtering & Sorting</h3>
+    <p>Easily find specific data using the advanced filters:</p>
+    <ul>
+        <li><strong>Size:</strong> Filter by Large (>50kb), Medium, or Small options.</li>
+        <li><strong>Status:</strong>
+            <ul>
+                <li><em>Orphaned:</em> Options from deleted plugins/themes.</li>
+                <li><em>Active:</em> Options in use by current plugins.</li>
+                <li><em>Core:</em> WordPress system options.</li>
+            </ul>
+        </li>
+        <li><strong>Autoload Status:</strong> View only Enabled or Disabled options.</li>
+        <li><strong>Text Search:</strong> Find options containing specific keywords.</li>
+    </ul>
+
+    <h3>3. Safety First</h3>
+    <ul>
+        <li><strong>Database Backup:</strong> Before making changes, you can create a backup of your current options.
+            The plugin allows you to <strong>Restore</strong> if anything goes wrong.</li>
+        <li><strong>Forensic Trash System:</strong> Deleted items are not gone forever immediately. They are moved to a
+            <strong>Trash Page</strong> where they can be reviewed and permanently deleted or restored if needed.</li>
+        <li><strong>Signature File:</strong>
+            <ul>
+                <li>Download your current configuration as a JSON file.</li>
+                <li>Upload/Restore a signature file to apply known safe configurations.</li>
+                <li><em>Note: Our analysis engine uses a crowdsourced signature database to identify option owners.</em>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Managing Options (The Table View)</h2>
+    <ul>
+        <li><strong>External Search:</strong> Unsure what an option does? Click the <strong>Magnifying Glass</strong>
+            icon. It searches the WP Repository to see if it belongs to a known plugin, or searches Google for more
+            context.</li>
+        <li><strong>Toggle Autoload:</strong> Switch an option's autoload status between "Yes" and "No". Disabling
+            autoload for large, rarely used options can improve performance without deleting the data.</li>
+        <li><strong>Global Bulk Actions:</strong> Select multiple items to Bulk Delete or Bulk Toggle their status.</li>
+    </ul>
+
+    <h2>Exporting Data</h2>
+    <p>Need to analyze data offline or migrate settings?</p>
+    <ul>
+        <li><strong>Export to CSV:</strong> Great for spreadsheet analysis.</li>
+        <li><strong>Export to JSON:</strong> Useful for backups or developer inspection.</li>
+    </ul>
+
+    <hr>
+
+    <h1>Frequently Asked Questions (FAQ)</h1>
+
+    <div class="faq-item">
+        <span class="question">Q: Is it safe to delete "Orphaned" options?</span>
+        <span class="answer">A: Generally, yes. Orphaned options are usually leftovers from plugins you have already
+            deleted. However, we always recommend capturing a <strong>Backup</strong> using the plugin's backup feature
+            before performing bulk deletions.</span>
+    </div>
+
+    <div class="faq-item">
+        <span class="question">Q: Is it safe to delete "Unknown" options?</span>
+        <span class="answer">A: "Unknown" simply means our database doesn't recognize the prefix yet. Use the "Value
+            Preview" tooltip or the external search (magnifying glass) to inspect the data. If it looks like it belongs
+            to an old plugin you no longer use, it is likely safe to delete. <strong>Always make a full backup
+                first.</strong></span>
+    </div>
+
+    <div class="faq-item">
+        <span class="question">Q: What does "Toggle Autoload" do?</span>
+        <span class="answer">A: It keeps the data in your database but stops WordPress from loading it on <em>every
+                single page visit</em>. This is perfect for large options that are only needed occasionally (like plugin
+            settings pages), saving memory on your front-end.</span>
+    </div>
+
+    <div class="faq-item">
+        <span class="question">Q: I deleted something by mistake! Can I get it back?</span>
+        <span class="answer">A: Yes! Go to the <strong>Trash</strong> tab (if you just deleted it) to restore it. If you
+            performed a bulk clean after making a backup, use the <strong>Restore</strong> feature in the
+            dashboard.</span>
+    </div>
+
+    <div class="faq-item">
+        <span class="question">Q: What is the "Signature File"?</span>
+        <span class="answer">A: A signature file contains a snapshot of known option states. You can use it to re-apply
+            optimization settings to this site or replicate your safe configuration to another website.</span>
+    </div>
+
+    <div class="faq-item">
+        <span class="question">Q: How do I contribute new signatures?</span>
+        <span class="answer">A: We love contributors! If you find a plugin prefix that isn't in our database, please
+            verify it and submit a Pull Request to our GitHub repository. This helps the analysis engine get smarter for
+            everyone.</span>
+    </div>
+
+    <div class="faq-item">
+        <span class="question">Q: How do I know which options are "Memory Hogs"?</span>
+        <span class="answer">A: The dashboard highlights the top 5 largest autoloaded options. Focus on these first, as
+            optimizing them yields the biggest performance gains.</span>
+    </div>
+
+    <hr>
+
+    <p><em>For further support, please contact us via our website.</em></p>
+
+</body>
+
+</html>
